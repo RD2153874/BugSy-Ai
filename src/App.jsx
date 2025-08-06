@@ -15,15 +15,15 @@ function App() {
     <>
       <ThemeProvider>
         <AuthProvider>
-          <Router>
-            <Routes>
+        <Router>
+          <Routes>
               <Route path='/login' element={<LoginPage />} />
-              <Route path='/' element={<Layout />}>
-                <Route index element={<Home />}/>
-                <Route path='chats-history' element={<HistoryPage />}/>
-              </Route>
-            </Routes>
-          </Router>  
+            <Route path='/' element={<Layout />}>
+              <Route index element={<Home />}/>
+              <Route path='chats-history' element={<HistoryPage />}/>
+            </Route>
+          </Routes>
+        </Router>  
         </AuthProvider>
       </ThemeProvider>
     </>

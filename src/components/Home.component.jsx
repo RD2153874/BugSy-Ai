@@ -35,7 +35,7 @@ const Home = () => {
 
     // Auth context
     const { isAuthenticated, isLoading } = useAuth();
-
+                    
     // Custom hooks
     const showToast = useCallback((message, type = 'success') => {
         setToast({ message, type });
@@ -44,7 +44,7 @@ const Home = () => {
 
     const imageHandling = useImageHandling(showToast);
     const codeModal = useCodeModal();
-
+            
     // Override image handling functions to check authentication
     const authenticatedImageHandling = {
         ...imageHandling,
@@ -52,8 +52,8 @@ const Home = () => {
             if (!isAuthenticated) {
                 showToast('Please sign in to upload images 🔒', 'error');
                 setTimeout(() => navigate('/login'), 1500);
-                return;
-            }
+                    return;
+                }
             imageHandling.handleImageUpload(e);
         }, [imageHandling.handleImageUpload, isAuthenticated, navigate, showToast]),
         
@@ -83,7 +83,7 @@ const Home = () => {
             }, 1000);
 
             return () => clearInterval(timer);
-        } else {
+            } else {
             setShowRedirectNotice(false);
             setRedirectCountdown(10);
         }
@@ -143,13 +143,13 @@ const Home = () => {
                     ? "list-decimal list-inside space-y-1 my-2 ml-3 text-xs"
                     : "list-disc list-inside space-y-1 my-2 ml-3 text-xs";
 
-                formatted.push(
+                    formatted.push(
                     <ListComponent key={`list-${formatted.length}`} className={listClass}>
-                        {currentList.map((item, idx) => (
-                            <li key={idx} className="leading-tight">{item}</li>
-                        ))}
+                            {currentList.map((item, idx) => (
+                                <li key={idx} className="leading-tight">{item}</li>
+                            ))}
                     </ListComponent>
-                );
+                    );
                 currentList = [];
                 listType = null;
             }
@@ -622,7 +622,7 @@ const Home = () => {
                             <div className="font-medium">Sign in required</div>
                             <div className="text-[10px] text-gray-500 dark:text-gray-400">
                                 Redirecting in {redirectCountdown}s
-                            </div>
+                </div>
                         </div>
                         <button
                             onClick={() => navigate('/login')}
@@ -650,10 +650,10 @@ const Home = () => {
                 onModeChange={actions.setMode} 
             />
 
-            {/* Chat Management Buttons */}
+                    {/* Chat Management Buttons */}
             <div className="w-[80vw] max-w-none mx-auto mb-4 flex justify-center items-center gap-1">
-                <div className="relative">
-                    <button
+                    <div className="relative">
+                        <button
                         onClick={() => {
                             if (!isAuthenticated) {
                                 showToast('Please sign in to view chat history 🔒', 'error');
@@ -662,50 +662,50 @@ const Home = () => {
                             }
                             setShowChatHistory(true);
                         }}
-                        onMouseEnter={() => setHoveredTooltip('history')}
-                        onMouseLeave={() => setHoveredTooltip(null)}
-                        className="p-1.5 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm border border-gray-200/50 dark:border-gray-600/50 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-white/90 dark:hover:bg-gray-700/90 transition-all duration-300 shadow-sm"
-                    >
-                        <MdHistory className="w-4 h-4" />
-                    </button>
-                    {hoveredTooltip === 'history' && (
-                        <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs rounded-lg shadow-lg border border-gray-700 dark:border-gray-300 whitespace-nowrap animate-fade-slide-up">
-                            View conversation history
-                        </div>
-                    )}
-                </div>
+                            onMouseEnter={() => setHoveredTooltip('history')}
+                            onMouseLeave={() => setHoveredTooltip(null)}
+                            className="p-1.5 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm border border-gray-200/50 dark:border-gray-600/50 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-white/90 dark:hover:bg-gray-700/90 transition-all duration-300 shadow-sm"
+                        >
+                            <MdHistory className="w-4 h-4" />
+                        </button>
+                        {hoveredTooltip === 'history' && (
+                            <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs rounded-lg shadow-lg border border-gray-700 dark:border-gray-300 whitespace-nowrap animate-fade-slide-up">
+                                View conversation history
+                            </div>
+                        )}
+                    </div>
                 
-                <div className="relative">
-                    <button
-                        onClick={saveCurrentConversation}
+                    <div className="relative">
+                        <button
+                            onClick={saveCurrentConversation}
                         disabled={state.messages.length <= 1 || !state.hasUnsavedChanges}
-                        onMouseEnter={() => setHoveredTooltip('save')}
-                        onMouseLeave={() => setHoveredTooltip(null)}
-                        className="p-1.5 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm border border-gray-200/50 dark:border-gray-600/50 text-green-600 dark:text-green-400 rounded-lg hover:bg-white/90 dark:hover:bg-gray-700/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm"
-                    >
-                        <HiSave className="w-4 h-4" />
-                    </button>
+                            onMouseEnter={() => setHoveredTooltip('save')}
+                            onMouseLeave={() => setHoveredTooltip(null)}
+                            className="p-1.5 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm border border-gray-200/50 dark:border-gray-600/50 text-green-600 dark:text-green-400 rounded-lg hover:bg-white/90 dark:hover:bg-gray-700/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm"
+                        >
+                            <HiSave className="w-4 h-4" />
+                        </button>
                     {hoveredTooltip === 'save' && state.messages.length > 1 && (
-                        <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs rounded-lg shadow-lg border border-gray-700 dark:border-gray-300 whitespace-nowrap animate-fade-slide-up">
+                            <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs rounded-lg shadow-lg border border-gray-700 dark:border-gray-300 whitespace-nowrap animate-fade-slide-up">
                             {state.hasUnsavedChanges ? 'Save current conversation' : 'No changes to save'}
-                        </div>
-                    )}
-                </div>
+                            </div>
+                        )}
+                    </div>
                 
-                <div className="relative">
-                    <button
-                        onClick={startNewConversation}
-                        onMouseEnter={() => setHoveredTooltip('new')}
-                        onMouseLeave={() => setHoveredTooltip(null)}
-                        className="p-1.5 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm border border-gray-200/50 dark:border-gray-600/50 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-white/90 dark:hover:bg-gray-700/90 transition-all duration-300 shadow-sm"
-                    >
-                        <HiPlus className="w-4 h-4" />
-                    </button>
-                    {hoveredTooltip === 'new' && (
-                        <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs rounded-lg shadow-lg border border-gray-700 dark:border-gray-300 whitespace-nowrap animate-fade-slide-up">
-                            Start a new conversation
-                        </div>
-                    )}
+                    <div className="relative">
+                        <button
+                            onClick={startNewConversation}
+                            onMouseEnter={() => setHoveredTooltip('new')}
+                            onMouseLeave={() => setHoveredTooltip(null)}
+                            className="p-1.5 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm border border-gray-200/50 dark:border-gray-600/50 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-white/90 dark:hover:bg-gray-700/90 transition-all duration-300 shadow-sm"
+                        >
+                            <HiPlus className="w-4 h-4" />
+                        </button>
+                        {hoveredTooltip === 'new' && (
+                            <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs rounded-lg shadow-lg border border-gray-700 dark:border-gray-300 whitespace-nowrap animate-fade-slide-up">
+                                Start a new conversation
+                            </div>
+                        )}
                 </div>
             </div>
 
@@ -871,33 +871,33 @@ const Home = () => {
                                             </div>
                                         </div>
                                     ))}
-
+                        
                                     {/* Loading Indicator - Thinking Message */}
                                     {state.isLoading && (
-                                        <div className="flex justify-start">
+                            <div className="flex justify-start">
                                             <div className="max-w-[500px] lg:max-w-[700px] px-3 py-2 rounded-xl bg-gradient-to-r from-purple-500/10 to-blue-500/10 dark:from-purple-400/20 dark:to-blue-400/20 backdrop-blur-sm border border-purple-200/30 dark:border-purple-600/30 shadow-sm">
-                                                <div className="flex items-center space-x-2">
-                                                    <div className="flex space-x-1">
-                                                        <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full animate-bounce"></div>
-                                                        <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
-                                                        <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
-                                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                        <div className="flex space-x-1">
+                                            <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full animate-bounce"></div>
+                                            <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                                            <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                                        </div>
                                                     <span className="text-xs text-gray-600 dark:text-gray-300 font-normal">Thinking...</span>
                                                     {state.abortController && (
-                                                        <button
+                                        <button
                                                             type="button"
-                                                            onClick={stopGeneration}
-                                                            className="ml-2 px-2 py-0.5 bg-red-500 hover:bg-red-600 text-white text-[10px] rounded transition-colors duration-200 flex items-center gap-0.5"
-                                                            title="Stop generation"
-                                                        >
+                                            onClick={stopGeneration}
+                                            className="ml-2 px-2 py-0.5 bg-red-500 hover:bg-red-600 text-white text-[10px] rounded transition-colors duration-200 flex items-center gap-0.5"
+                                            title="Stop generation"
+                                        >
                                                             <HiX className="w-2 h-2" />
-                                                            Stop
-                                                        </button>
+                                            Stop
+                                        </button>
                                                     )}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    )}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
                                 </>
                             );
                         })()}
@@ -955,7 +955,7 @@ const Home = () => {
             {/* Success Notice */}
             {import.meta.env.VITE_GEMINI_API_KEY && import.meta.env.VITE_GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY_HERE' && (
                 <div className="w-[80vw] max-w-none mx-auto mt-2 p-2 bg-green-100 dark:bg-green-900 border border-green-400 dark:border-emerald-300 rounded-lg transition-colors duration-300">
-                    <p className="text-[10px] text-green-800 dark:text-green-200">
+                                         <p className="text-[10px] text-green-800 dark:text-green-200">
                         <strong>✅ Ready for Code Review!</strong> Your Google Gemini API key is configured and ready. Upload code, ask questions, or request security analysis!
                     </p>
                 </div>
